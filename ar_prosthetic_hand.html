@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR-протез руки</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#101820;color:#eef4f8;font-family:Arial,sans-serif}
+    header{padding:22px 20px 10px;text-align:center} h1{margin:0 0 8px;font-size:clamp(22px,4vw,34px)}
+    p{color:#b8c7d3;margin:6px auto;max-width:720px;line-height:1.5}
+    main{max-width:1000px;margin:auto;padding:12px 18px 28px}
+    .viewer{height:min(68vh,650px);min-height:390px;background:radial-gradient(circle at 50% 40%,#263746,#131d27 70%);border:1px solid #34495a;border-radius:18px;overflow:hidden}
+    model-viewer{width:100%;height:100%;--poster-color:transparent}
+    .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+    button{border:0;border-radius:10px;padding:12px 18px;background:#00a6bd;color:#001820;font-weight:700;cursor:pointer}
+    button.secondary{background:#34495a;color:#fff}
+    .note{font-size:13px;text-align:center;color:#9eb0bd}
+  </style>
+</head>
+<body>
+<header>
+  <h1>AR-протез руки</h1>
+  <p>Интерактивная 3D-модель бионического протеза. Поворачивайте модель мышью или пальцем, приближайте и рассматривайте детали.</p>
+</header>
+<main>
+  <div class="viewer">
+    <model-viewer id="hand" src="prosthetic_hand.glb"
+      camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg"
+      shadow-intensity="1" exposure="1.05" environment-image="neutral"
+      ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto"
+      camera-orbit="0deg 70deg 3.2m" field-of-view="35deg"
+      alt="3D-модель механического протеза руки">
+      <button slot="ar-button" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%)">
+        Открыть в AR
+      </button>
+    </model-viewer>
+  </div>
+  <div class="controls">
+    <button onclick="document.getElementById('hand').cameraOrbit='0deg 70deg 3.2m'">Сбросить вид</button>
+    <button class="secondary" onclick="document.getElementById('hand').toggleAttribute('auto-rotate')">Вкл./выкл. вращение</button>
+  </div>
+  <p class="note">Для AR откройте страницу на совместимом смартфоне через HTTPS. На iPhone может потребоваться Quick Look; на Android — Scene Viewer/WebXR.</p>
+</main>
+</body>
+</html>
